@@ -17,9 +17,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraPinataPlugin extends JavaPlugin {
+public class MiraPinataPlugin extends JavaPlugin {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
-    private static final String CHAT_PREFIX = "&5&lMira &8>> &r";
+    private static final String CHAT_PREFIX = "&5&lValkyria &8>> &r";
 
     private MiraCore core;
     private PinataManager manager;
@@ -35,7 +35,7 @@ public final class MiraPinataPlugin extends JavaPlugin {
         gui = new AdminGuiService(this, manager);
         core.modules().register(this, "MiraPinata");
 
-        var command = getCommand("mpinata");
+        var command = getCommand("valkyriapinata");
         if (command != null) command.setExecutor(new PinataCommand(gui));
 
         getServer().getPluginManager().registerEvents(new PinataListener(manager), this);
@@ -44,11 +44,12 @@ public final class MiraPinataPlugin extends JavaPlugin {
 
         if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new PinataPlaceholderExpansion(this, stats).register();
+            new PinataPlaceholderExpansion(this, stats, "valkyriapinata").register();
         }
 
         manager.startScheduler();
         core.modules().setHealth(this, ModuleHealth.HEALTHY, "Named variants, event stats and leaderboard placeholders ready");
-        getLogger().info("MiraPinata v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaPinata v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     @Override

@@ -38,7 +38,7 @@ public final class PinataManager {
     private BukkitTask effectTask;
     private BukkitTask scheduleTask;
     private String lastScheduledRun = "";
-    private String currentBossName = "&6&lMira Pinata";
+    private String currentBossName = "&6&lValkyria Pinata";
 
     public PinataManager(MiraPinataPlugin plugin) { this.plugin = plugin; }
 
@@ -89,7 +89,7 @@ public final class PinataManager {
         if (active() || countingDown()) return false;
         if (configuredSpawn() == null) return false;
         int seconds = Math.max(1, plugin.getConfig().getInt("schedule.countdown-seconds", 30));
-        plugin.broadcast(plugin.getConfig().getString("messages.countdown", "&eThe Mira Pinata spawns in %seconds% seconds!").replace("%seconds%", Integer.toString(seconds)));
+        plugin.broadcast(plugin.getConfig().getString("messages.countdown", "&eThe Valkyria Pinata spawns in %seconds% seconds!").replace("%seconds%", Integer.toString(seconds)));
         final int[] left = {seconds};
         countdownTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             if (--left[0] <= 0) {
@@ -128,7 +128,7 @@ public final class PinataManager {
             applyGear(zombie);
         });
 
-        String cleanName = ChatColor.stripColor(pinata.getCustomName() == null ? "Mira Pinata" : pinata.getCustomName());
+        String cleanName = ChatColor.stripColor(pinata.getCustomName() == null ? "Valkyria Pinata" : pinata.getCustomName());
         bossBar = Bukkit.createBossBar(cleanName + " - " + maxHits + " hits", BarColor.PURPLE, BarStyle.SEGMENTED_10);
         bossBar.setProgress(1.0);
         Bukkit.getOnlinePlayers().forEach(bossBar::addPlayer);
@@ -139,7 +139,7 @@ public final class PinataManager {
 
     private String chooseBossName() {
         List<String> variants = plugin.getConfig().getStringList("boss.named-variants");
-        if (variants.isEmpty()) return plugin.getConfig().getString("boss.name", "&6&lMira Pinata");
+        if (variants.isEmpty()) return plugin.getConfig().getString("boss.name", "&6&lValkyria Pinata");
         return variants.get(ThreadLocalRandom.current().nextInt(variants.size()));
     }
 
@@ -167,7 +167,7 @@ public final class PinataManager {
         rollPerHitLoot(player);
         if (bossBar != null) {
             bossBar.setProgress(Math.max(0.0, Math.min(1.0, remainingHits / (double) maxHits)));
-            String cleanName = ChatColor.stripColor(pinata.getCustomName() == null ? "Mira Pinata" : pinata.getCustomName());
+            String cleanName = ChatColor.stripColor(pinata.getCustomName() == null ? "Valkyria Pinata" : pinata.getCustomName());
             bossBar.setTitle(cleanName + " - " + remainingHits + "/" + maxHits + " hits");
         }
         CosmeticsBridge.playNearby(pinata.getLocation(), "pinata_hit", 32.0D);

@@ -1,16 +1,23 @@
-name: MiraPinata
+name: ValkyriaPinata
+provides: [MiraPinata]
 version: 0.1.8
-main: com.mira.pinata.MiraPinataPlugin
+main: com.valkyria.pinata.ValkyriaPinataPlugin
 api-version: '1.21'
 authors: [FiveS]
 description: GUI-driven fighting pinata boss event with named variants and leaderboard data.
 depend: [MiraCore]
 softdepend: [PlaceholderAPI, MiraNPC, MiraCosmetics]
 commands:
-  mpinata:
-    description: Open the MiraPinata administrator GUI.
-    usage: /mpinata
+  valkyriapinata:
+    aliases: [mpinata, mirapinata, vpinata]
+    description: Open the ValkyriaPinata administrator GUI.
+    usage: /valkyriapinata
     permission: mirapinata.admin
 permissions:
   mirapinata.admin:
     default: op
+
+  valkyriapinata.admin:
+    default: false
+    children:
+      mirapinata.admin: true

@@ -8,13 +8,19 @@ import org.jetbrains.annotations.NotNull;
 public final class PinataPlaceholderExpansion extends PlaceholderExpansion {
     private final MiraPinataPlugin plugin;
     private final PinataStatsService stats;
+    private final String identifier;
 
     public PinataPlaceholderExpansion(MiraPinataPlugin plugin, PinataStatsService stats) {
+        this(plugin, stats, "mirapinata");
+    }
+
+    public PinataPlaceholderExpansion(MiraPinataPlugin plugin, PinataStatsService stats, String identifier) {
+        this.identifier = identifier;
         this.plugin = plugin;
         this.stats = stats;
     }
 
-    @Override public @NotNull String getIdentifier() { return "mirapinata"; }
+    @Override public @NotNull String getIdentifier() { return identifier; }
     @Override public @NotNull String getAuthor() { return "FiveS"; }
     @Override public @NotNull String getVersion() { return plugin.getPluginMeta().getVersion(); }
     @Override public boolean persist() { return true; }

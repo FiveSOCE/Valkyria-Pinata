@@ -17,7 +17,7 @@ public final class PinataCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("MiraPinata: this command is player-only.");
+            sender.sendMessage("ValkyriaPinata: this command is player-only.");
             return true;
         }
         gui.openMain(player);

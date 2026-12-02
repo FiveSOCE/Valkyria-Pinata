@@ -28,7 +28,7 @@ public final class AdminGuiService {
     public AdminGuiService(MiraPinataPlugin plugin, PinataManager manager) { this.plugin = plugin; this.manager = manager; }
 
     public void openMain(Player player) {
-        Inventory inv = base(Menu.MAIN, 27, "&5Mira Pinata Admin");
+        Inventory inv = base(Menu.MAIN, 27, "&5Valkyria Pinata Admin");
         inv.setItem(10, button(Material.ZOMBIE_HEAD, "&dBoss Settings", List.of("&7Name, health scaling, real-hit rules, damage and knockback")));
         inv.setItem(11, button(Material.NETHERITE_CHESTPLATE, "&dGear", List.of("&7Set the Zombie's exact equipment")));
         inv.setItem(12, button(Material.CHEST, "&dRewards", List.of("&7One weighted reward per successful reward hit")));

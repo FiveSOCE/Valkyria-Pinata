@@ -1,7 +1,7 @@
 boss:
-  name: "&6&lMira Pinata"
+  name: "&6&lValkyria Pinata"
   named-variants:
-    - "&6&lMira Pinata"
+    - "&6&lValkyria Pinata"
     - "&d&lCandy Crusher"
     - "&c&lThe Sugar Fiend"
     - "&e&lGolden Gobbler"
@@ -39,8 +39,8 @@ effects:
     duration-ticks: 40
 
 messages:
-  prefix: "&5&lMira &8>> &r"
-  countdown: "&eThe &6Mira Pinata &espawns in &f%seconds% seconds&e!"
+  prefix: "&5&lValkyria &8>> &r"
+  countdown: "&eThe &6Valkyria Pinata &espawns in &f%seconds% seconds&e!"
   spawned: "&6&l%name% &ahas spawned! Go beat it up!"
   slayer: "&6%player% &fHas slain %name%&f!"
   defeated: "&a%name% &fhas been defeated!"
