@@ -5,9 +5,9 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraPinata_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Pinata/releases/download/dev-1.18.2/MiraPinata_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaPinata_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Pinata/actions) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaPinata_1.21.11-26.3.jar` | [Download modern ValkyriaPinata JAR](https://github.com/FiveSOCE/Valkyria-Pinata/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaPinata_1.21.11-26.3.jar) |
 
-**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
+**Build status:** Modern compatibility jobs, baseline build and release download verification passed in CI. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
